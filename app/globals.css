@@ -1,38 +1,180 @@
 @import "tailwindcss";
 
-/* Spotify風ダークテーマのカスタム変数 */
-:root {
-  --spotify-black: #121212;
-  --spotify-dark: #181818;
-  --spotify-card: #282828;
-  --spotify-green: #1DB954;
-  --spotify-green-hover: #1ed760;
-  --spotify-white: #FFFFFF;
-  --spotify-gray: #B3B3B3;
-  --spotify-light-gray: #535353;
+/* ==============================
+   カスタムアニメーション定義
+   ============================== */
+
+/* 背景に浮かぶグラデーションブロブのアニメーション */
+@keyframes blob1 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33%       { transform: translate(60px, -40px) scale(1.15); }
+  66%       { transform: translate(-30px, 30px) scale(0.9); }
+}
+
+@keyframes blob2 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33%       { transform: translate(-50px, 30px) scale(1.1); }
+  66%       { transform: translate(40px, -50px) scale(0.95); }
+}
+
+@keyframes blob3 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50%       { transform: translate(30px, 60px) scale(1.2); }
+}
+
+/* 実行中のリングのグロー点滅 */
+@keyframes ring-pulse {
+  0%, 100% { filter: drop-shadow(0 0 8px rgba(139, 92, 246, 0.6)); }
+  50%       { filter: drop-shadow(0 0 20px rgba(139, 92, 246, 1)); }
+}
+
+/* 実行中の時刻表示の微振動 */
+@keyframes tick-pulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.85; }
+}
+
+/* ラップカードのスライドイン */
+@keyframes slide-in {
+  from { opacity: 0; transform: translateY(-12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ボタンホバー時の輝き */
+@keyframes shimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+/* ==============================
+   ユーティリティクラス
+   ============================== */
+
+.blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  pointer-events: none;
+}
+
+.blob-1 {
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(139, 92, 246, 0.35) 0%, transparent 70%);
+  top: -150px;
+  left: -100px;
+  animation: blob1 12s ease-in-out infinite;
+}
+
+.blob-2 {
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, rgba(59, 130, 246, 0.3) 0%, transparent 70%);
+  bottom: -100px;
+  right: -80px;
+  animation: blob2 15s ease-in-out infinite;
+}
+
+.blob-3 {
+  width: 350px;
+  height: 350px;
+  background: radial-gradient(circle, rgba(236, 72, 153, 0.2) 0%, transparent 70%);
+  top: 40%;
+  left: 50%;
+  animation: blob3 18s ease-in-out infinite;
+}
+
+/* グラスモーフィズムカード */
+.glass-card {
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+/* 実行中リングのアニメーション */
+.ring-running {
+  animation: ring-pulse 2s ease-in-out infinite;
+}
+
+/* 実行中の時刻のアニメーション */
+.time-running {
+  animation: tick-pulse 1s ease-in-out infinite;
+}
+
+/* ラップカードのアニメーション */
+.lap-card {
+  animation: slide-in 0.25s ease-out forwards;
+}
+
+/* スクロールバーのスタイリング */
+.lap-scroll::-webkit-scrollbar {
+  width: 4px;
+}
+.lap-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.lap-scroll::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 2px;
+}
+.lap-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+/* ボタンのグラデーションシマー（ホバー時） */
+.btn-primary {
+  background: linear-gradient(135deg, #7c3aed, #4f46e5, #7c3aed);
+  background-size: 200% auto;
+  transition: background-position 0.4s ease, transform 0.1s ease, box-shadow 0.2s ease;
+}
+.btn-primary:hover {
+  background-position: right center;
+  box-shadow: 0 0 24px rgba(124, 58, 237, 0.6);
+}
+
+.btn-stop {
+  background: linear-gradient(135deg, #dc2626, #b91c1c, #dc2626);
+  background-size: 200% auto;
+  transition: background-position 0.4s ease, transform 0.1s ease, box-shadow 0.2s ease;
+}
+.btn-stop:hover {
+  background-position: right center;
+  box-shadow: 0 0 24px rgba(220, 38, 38, 0.6);
+}
+
+.btn-secondary {
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  transition: background 0.2s ease, transform 0.1s ease;
+}
+.btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.btn-secondary:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+/* ==============================
+   ベーススタイル
+   ============================== */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
 }
 
 body {
-  background-color: var(--spotify-black);
-  color: var(--spotify-white);
-  font-family: 'Circular', 'Helvetica Neue', Helvetica, Arial, sans-serif;
-}
-
-/* ラップリストのスクロールバーをSpotify風に */
-.lap-list::-webkit-scrollbar {
-  width: 6px;
-}
-
-.lap-list::-webkit-scrollbar-track {
-  background: var(--spotify-dark);
-  border-radius: 3px;
-}
-
-.lap-list::-webkit-scrollbar-thumb {
-  background: var(--spotify-light-gray);
-  border-radius: 3px;
-}
-
-.lap-list::-webkit-scrollbar-thumb:hover {
-  background: var(--spotify-gray);
+  background-color: #09090f;
+  color: #ffffff;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  overflow-x: hidden;
 }
